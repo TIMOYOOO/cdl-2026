@@ -1,0 +1,50 @@
+name: Déposer mon jeu
+description: Ajoute ta création à la galerie de la CDL 2026.
+title: "[Jeu] "
+labels: ["soumission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remplis ce formulaire puis clique sur **Submit new issue** : ton jeu apparaîtra sur la page de la jam dans la minute.
+        Pour modifier ta fiche plus tard, édite simplement cette issue.
+  - type: input
+    id: titre
+    attributes:
+      label: Titre du jeu
+    validations:
+      required: true
+  - type: input
+    id: equipe
+    attributes:
+      label: Équipe
+      description: Nom de l'équipe et/ou des membres.
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien pour jouer
+      description: itch.io, page web, lien de téléchargement...
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: moteur
+    attributes:
+      label: Moteur / outils
+      placeholder: Unity, Godot, Unreal, s&box...
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Le pitch en quelques lignes, les contrôles.
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Capture d'écran
+      description: Glisse une image ici (elle sert de vignette dans la galerie).
+    validations:
+      required: true
