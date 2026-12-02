@@ -42,8 +42,6 @@
 </main>
 <footer>Un compte GitHub (gratuit) suffit pour déposer un jeu. Pour retirer ou corriger ta fiche, édite ou ferme ton issue.</footer>
 <script>
-const REPO = "TIMOYOOO/cdl-2026";
-
 // Issue forms render as "### Label\n\nvalue" sections.
 function parseForm(body) {
   const out = {};
@@ -69,7 +67,7 @@ function el(tag, props = {}, ...kids) {
 async function load() {
   const status = document.getElementById("status");
   try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=soumission&state=open&per_page=100`);
+    const res = await fetch("games.json", { cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
     const issues = await res.json();
     status.textContent = issues.length ? `${issues.length} jeu${issues.length > 1 ? "x" : ""} déposé${issues.length > 1 ? "s" : ""}` : "Aucun jeu pour l'instant. Sois le premier !";
@@ -77,7 +75,7 @@ async function load() {
     for (const issue of issues.reverse()) {
       const f = parseForm(issue.body);
       const titre = f["Titre du jeu"] || issue.title.replace(/^\[Jeu\]\s*/, "");
-      const lien = /^https?:\/\//.test(f["Lien pour jouer"]) ? f["Lien pour jouer"] : issue.html_url;
+      const lien = /^https?:\/\//.test(f["Lien pour jouer"]) ? f["Lien pour jouer"] : issue.url;
       const meta = [f["Équipe"], f["Moteur / outils"]].filter(Boolean).join(" · ");
       grid.append(el("article", { className: "card" },
         el("img", { src: firstImage(f["Capture d'écran"]) || firstImage(issue.body), alt: titre, loading: "lazy" }),
